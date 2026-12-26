@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+__pycache__
+blender/strip
+fonts-src/*.png
+.test
+fonts-src
+blender/top.png
+blender/topnormal.png
+blender/order.png
+blender/order-label.png

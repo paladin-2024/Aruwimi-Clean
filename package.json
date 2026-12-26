@@ -1,0 +1,22 @@
+{
+  "name": "aruwimi-clean-site",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "media": "node scripts/media.mjs",
+    "test": "tsc src/lib/order.ts src/lib/order.test.ts --ignoreConfig --outDir .test --module nodenext --target es2022 --rewriteRelativeImportExtensions --types node --skipLibCheck && node --test .test/lib/order.test.js"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  }
+}
