@@ -189,7 +189,7 @@ def strip(i, bg):
     """0-9 cold preform | 10-19 infrared | 20-35 blown | 36-51 filled | 50-57 capped | 58-67 labelled | 68-83 pack of 24"""
     u = lambda a, b: max(0., min(1., (i - a) / (b - a)))
     s = u(20, 35); heat = smooth(u(9, 18)) * (1 - smooth(u(22, 33))); level = u(38, 51); capt = u(50, 57); lab = u(57, 67); pull = smooth(u(68, 83))
-    z = lerp(15.5, 27.5, smooth(u(17, 34))); z = lerp(z, 52, pull); cy = lerp(-3.6, -7.4, smooth(u(17, 34)))
+    z = lerp(15.5, 27.5, smooth(u(17, 34))); z = lerp(z, 63, pull); cy = lerp(-3.6, -7.4, smooth(u(17, 34)))
     stage(bg, z, lerp(cy, -8.2, pull))
     r = build(s, level, capt, lab, heat)
     r.rotation_euler.z = math.radians(lerp(-150, 0, smooth(u(0, 60))))
@@ -204,6 +204,15 @@ def strip(i, bg):
             recalc(st); st.data.materials.append(mat("wstream", Base_Color=(.62, .88, 1, 1), Roughness=.06, IOR=1.2, Transmission_Weight=.55))
     if pull > .001:  # the other 23 slide in to make the bundle: 6 across, 4 deep
         kids = [c for c in r.children]
+        # the studio lights back away (same apparent size) so no bottle slides through them; the back ones fade out
+        for o, to in zip([o for o in bpy.data.objects if o.name.startswith("card")], [(-58, -62, -6), (66, -44, -6), None, None, None]):
+            if to:
+                at = o.location.lerp(Vector(to), pull); o.scale = (at.length / o.location.length,) * 3; o.location = at
+                o.rotation_euler = (Vector((3, 6, -6)) * pull + Vector((0, 0, -6)) * (1 - pull) - at).to_track_quat("Z", "Y").to_euler(); o.visible_transmission = pull < .12
+            elif o.location.y > 0: o.data.materials[0].node_tree.nodes["Emission"].inputs[1].default_value *= max(0, 1 - pull * 5)
+        # seen through several bottles, light paths run out and go black: the water carries a little of its own sky blue
+        for m in bpy.data.materials:
+            if m.name.startswith("water"): b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Emission Color"].default_value = srgb("#7cc6ee"); b.inputs["Emission Strength"].default_value = f("glow", .125) * pull
         for a in range(6):
             for b in range(4):
                 if (a, b) == (2, 0): continue
@@ -212,8 +221,8 @@ def strip(i, bg):
                 e = bpy.data.objects.new("inst", None); bpy.context.collection.objects.link(e); e.location = (x + (1 if a > 2 or (a == 2 and b % 2) else -1) * far, y, 0)
                 for k in kids:
                     d = k.copy(); d.parent = e; bpy.context.collection.objects.link(d)
-        c = bpy.context.scene.camera; ang = math.radians(lerp(0, 17, pull)); cx = lerp(0, 3.3, pull)
-        c.location = (cx - 120 * math.sin(ang * .9), -120 * math.cos(ang * .9), lerp(-8.2, 26, pull)); c.rotation_euler = (Vector((cx, 8 * pull, -8.2)) - c.location).to_track_quat("-Z", "Y").to_euler()
+        c = bpy.context.scene.camera; ang = math.radians(lerp(0, 14, pull)); cx = lerp(0, 3.3, pull)
+        c.location = (cx - 120 * math.sin(ang * .9), -120 * math.cos(ang * .9), lerp(-8.2, 26, pull)); c.rotation_euler = (Vector((cx, 9.9 * pull, -8.2 - .6 * pull)) - c.location).to_track_quat("-Z", "Y").to_euler()
 
 if MODE == "strip":
     a, b = int(f("a", 0)), int(f("b", FR))
