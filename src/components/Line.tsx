@@ -77,6 +77,7 @@ function Treatment({ c, lettering }: { c: Content; lettering: Lettering }) {
     p0.current = p; const q = clamp((p - 0.06) / 0.8) * (n - 1), k = Math.min(n - 1, Math.round(q)); setStep(k);
     const clear = [1, 0.5, 0.22, 0.07, 0.02, 0], i = Math.min(n - 2, Math.floor(q)), t = q - i, e = t * t * (3 - 2 * t);
     if (water.current) { water.current.murk = clear[i] + (clear[i + 1] - clear[i]) * e; water.current.uv = clamp((q - 4.35) / 0.4) * (1 - clamp((p - 0.86) / 0.07)); if (!water.current.running) water.current.frame(0); }
+    if (root.current) root.current.dataset.nav = clear[i] + (clear[i + 1] - clear[i]) * e > 0.12 ? "deep" : "water"; // dark words once the water is clear
     if (dot.current) dot.current.style.left = `${(2 + p * 0.96) * 25}%`;
   }, [n]);
   useProgress(root, apply);
