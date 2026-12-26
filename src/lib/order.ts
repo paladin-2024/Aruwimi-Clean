@@ -1,24 +1,36 @@
 import { site } from "../content/site.ts";
 import type { Mode } from "../content/types.ts";
+export type Rules = { deliveryFrom: number; labelFrom: number };
 /** Same rule the ERP enforces when an order is recorded. */
-export function modeFor(packs: number): Mode { return packs >= site.labelFrom ? "label" : packs >= site.deliveryFrom ? "delivery" : "pickup"; }
+export function modeFor(packs: number, r: Rules = site): Mode { return packs >= r.labelFrom ? "label" : packs >= r.deliveryFrom ? "delivery" : "pickup"; }
 /** Slider position 0..1000 <-> packs: fine steps for small orders, coarse for large ones. */
-export function packsAt(pos: number): number {
+export function packsAt(pos: number, { deliveryFrom: d, labelFrom: l }: Rules = site): number {
   const p = Math.max(0, Math.min(1000, pos)) / 1000;
-  const v = p < 0.4 ? 1 + (p / 0.4) * 49 : p < 0.75 ? 50 + ((p - 0.4) / 0.35) * 350 : 400 + ((p - 0.75) / 0.25) * (site.maxPacks - 400);
-  return v < 50 ? Math.round(v) : v < 400 ? Math.round(v / 5) * 5 : Math.round(v / 25) * 25;
+  const v = p < 0.4 ? 1 + (p / 0.4) * (d - 1) : p < 0.75 ? d + ((p - 0.4) / 0.35) * (l - d) : l + ((p - 0.75) / 0.25) * (site.maxPacks - l);
+  return v < d ? Math.min(d, Math.round(v)) : v < l ? Math.max(d, Math.min(l, Math.round(v / 5) * 5)) : Math.max(l, Math.min(site.maxPacks, Math.round(v / 25) * 25));
 }
-export function posFor(packs: number): number {
+export function posFor(packs: number, { deliveryFrom: d, labelFrom: l }: Rules = site): number {
   const n = Math.max(1, Math.min(site.maxPacks, packs));
-  return Math.round(1000 * (n <= 50 ? ((n - 1) / 49) * 0.4 : n <= 400 ? 0.4 + ((n - 50) / 350) * 0.35 : 0.75 + ((n - 400) / (site.maxPacks - 400)) * 0.25));
+  return Math.round(1000 * (n <= d ? ((n - 1) / (d - 1)) * 0.4 : n <= l ? 0.4 + ((n - d) / (l - d)) * 0.35 : 0.75 + ((n - l) / (site.maxPacks - l)) * 0.25));
 }
-export function orderHref(message: string, subject: string): string {
-  return site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+
+export type Status = "DRAFT" | "CONFIRMED" | "FULFILLED" | "CANCELLED";
+export type Placed = { reference: string; status: Status; orderDate: string; packs: number; bottles: number; commune: string | null; withLogo: boolean };
+export class ApiError extends Error { status: number; constructor(status: number) { super(String(status)); this.status = status; } }
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(site.api + path, { ...init, signal: AbortSignal.timeout(init ? 60_000 : 12_000) });
+  if (!r.ok) throw new ApiError(r.status);
+  return r.json();
 }
-type Draft = { packs: number; bottles: number; mode: Mode; commune: string; logo: boolean };
-export function orderMessage(lang: "fr" | "en", o: Draft): string {
-  const s = o.packs > 1 ? "s" : "";
-  return lang === "fr"
-    ? [`Bonjour, je souhaite commander ${o.packs} paquet${s} d’ARUWIMI-CLEAN (${o.bottles} bouteilles de 0,5 L).`, o.mode === "pickup" ? "Retrait à l’usine." : `Livraison : ${o.commune || "commune à préciser"}.`, ...(o.logo ? ["Je voudrais mon logo sur l’étiquette. Je vous envoie le fichier."] : []), "Mon nom : ", "Mon téléphone : "].join("\n")
-    : [`Hello, I would like to order ${o.packs} pack${s} of ARUWIMI-CLEAN (${o.bottles} bottles of 0.5 L).`, o.mode === "pickup" ? "I will collect at the plant." : `Delivery: ${o.commune || "commune to be confirmed"}.`, ...(o.logo ? ["I would like my logo on the label. I will send you the file."] : []), "My name: ", "My phone: "].join("\n");
+export const getRules = () => call<Rules>("/api/public/shop");
+export const track = (token: string) => call<Placed>(`/api/public/orders/${encodeURIComponent(token)}`);
+export async function place(form: FormData): Promise<Placed> {
+  try { return await call<Placed>("/api/public/orders", { method: "POST", body: form }); }
+  // 409: the same order arrived twice at the same instant, so the first one is there
+  catch (e) { if (e instanceof ApiError && e.status === 409) return track(String(form.get("token"))); throw e; }
+}
+/** Random v4 id. Not crypto.randomUUID(): browsers hide it on plain http. */
+export function newToken(): string {
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  return [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? "-" : "") + x.toString(16).padStart(2, "0")).join("");
 }
