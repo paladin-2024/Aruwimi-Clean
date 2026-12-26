@@ -6,7 +6,8 @@ const one = async (a, b, f) => { if (existsSync(a) && stale(a, b)) await f(sharp
 await one("blender/top.png", `${out}/top.webp`, (s) => s.webp({ quality: 86, alphaQuality: 92 }));
 await one("blender/topnormal.png", `${out}/topnormal.webp`, (s) => s.webp({ quality: 90, alphaQuality: 90 }));
 await one("blender/order.png", `${out}/order.webp`, (s) => s.webp({ quality: 84 }));
-await one("blender/order-label.png", `${out}/order-label.webp`, (s) => s.webp({ quality: 84 }));
+// one face of the sleeve; the other half of label.png repeats it
+await one("blender/label.png", `${out}/label.webp`, (s) => s.extract({ left: 0, top: 0, width: 2040, height: 1100 }).resize({ width: 1165, height: 636, fit: "fill" }).webp({ quality: 90 }));
 await one("blender/logo.png", `${out}/logo.webp`, (s) => s.resize({ width: 176 }).webp({ quality: 90 }));
 const q = readdirSync("blender/strip").filter((f) => /^\d{3}\.png$/.test(f)).sort();
 await Promise.all([0, 1, 2, 3].map(async () => { for (let f; (f = q.shift()); ) { const n = f.slice(0, 3);
