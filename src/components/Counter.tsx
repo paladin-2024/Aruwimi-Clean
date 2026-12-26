@@ -12,9 +12,9 @@ export function Counter({ c }: { c: Content }) {
     document.fonts.ready.then(fit); addEventListener("resize", fit); return () => removeEventListener("resize", fit);
   }, [digits]);
   return (
-    <section className="count">
+    <section className="count" data-nav="#fff">
       <p className="count-lead">{c.count.before}</p>
-      <div className="count-wall"><span ref={el} className="count-n">{new Intl.NumberFormat(c.lang).format(n)}</span></div>
+      <div className="count-wall"><span ref={el} className="count-n">{new Intl.NumberFormat("fr").format(n)}</span></div>
       <p className="count-unit">{c.count.unit[n > 1 ? 1 : 0]}</p>
       <p className="count-after">{c.count.after}</p>
     </section>

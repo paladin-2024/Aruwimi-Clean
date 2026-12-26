@@ -54,7 +54,7 @@ function Film({ c, from, to, zones, marks, tall }: { c: Content; from: number; t
     if (dot.current) { const a = marks[k], b = marks[k + 1] ?? to; dot.current.style.left = `${Math.min(100, (zones[k] + Math.min(1, (fr - a) / (b - a)) * (k + 1 < marks.length || from === 0 ? 0.98 : 0)) * 25)}%`; }
   });
   return (
-    <section ref={root} className="film" style={{ height: tall }}>
+    <section ref={root} className="film" data-nav="#2c2e74" style={{ height: tall }}>
       <div className="film-stick">
         <canvas ref={cv} className="film-canvas" aria-hidden="true" />
         <ol className="film-text">
@@ -82,7 +82,7 @@ function Treatment({ c, lettering }: { c: Content; lettering: Lettering }) {
   useProgress(root, apply);
   const ready = useCallback((w: any) => { water.current = w; w.murk = 1; apply(p0.current); }, [apply]);
   return (
-    <section ref={root} className="treat">
+    <section ref={root} className="treat" data-nav="deep">
       <div className="treat-stick">
         <Pool scene="water" lettering={lettering} className="pool" onReady={ready} />
         <div className="treat-card">
@@ -100,7 +100,7 @@ function Treatment({ c, lettering }: { c: Content; lettering: Lettering }) {
 export function Line({ c, lettering }: { c: Content; lettering: Lettering }) {
   return (
     <div id="usine" className="line">
-      <header className="line-head"><h2>{c.line.title}</h2><p>{c.line.intro}</p></header>
+      <header className="line-head" data-nav="#2c2e74"><h2>{c.line.title}</h2><p>{c.line.intro}</p></header>
       <Film c={c} from={0} to={37} zones={[0, 1]} marks={[0, 11]} tall="380vh" />
       <Treatment c={c} lettering={lettering} />
       <Film c={c} from={36} to={FRAMES - 1} zones={[3, 4]} marks={[36, 57]} tall="440vh" />

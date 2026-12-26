@@ -15,7 +15,7 @@ export function Where({ c }: { c: Content }) {
   const [on, setOn] = useState<Commune | "">("");
   const go = () => { dispatchEvent(new CustomEvent("commune", { detail: on })); document.getElementById("commander")?.scrollIntoView({ behavior: "smooth" }); };
   return (
-    <section id="ou" className="where">
+    <section id="ou" className="where" data-nav="#fff200">
       <div className="where-text"><h2>{c.where.title}</h2><p>{c.where.intro}</p>
         <div className="where-pick" role="group" aria-label={c.where.hint}>{communes.map((x) => <button key={x} type="button" aria-pressed={on === x} onClick={() => setOn(on === x ? "" : x)}>{x}</button>)}</div>
         <div className="where-go">{on ? <><p><b>{on}</b>, {(on === "Lubunga" ? c.where.bank.left : c.where.bank.right).toLowerCase()}</p><button type="button" className="btn" onClick={go}>{c.where.order}</button></> : <p>{c.where.hint}</p>}</div>
