@@ -9,8 +9,9 @@ export type Content = {
   line: { title: string; intro: string; zone: string; zones: Step[] };
   water: { steps: Step[]; reveal: string; note: string };
   order: {
-    title: string; intro: string; packs: [string, string]; slider: string; less: string; more: string; bottles: string; litres: string;
-    modes: Record<Mode, Step>; commune: string; choose: string; address: string; addressHint: string; name: string; phone: string; phoneHint: string; logo: string; logoChange: string; logoRemove: string; logoNote: string; logoError: string; unlock: string;
+    title: string; intro: string; groups: Record<"quantity" | "label" | "you" | "order" | "delivery" | "pickup", string>; packs: [string, string]; slider: string; less: string; more: string; bottles: string; litres: string;
+    modes: Record<Mode, Step>; commune: string; communeYours: string; elsewhere: string; pickupAt: string; choose: string; address: string; addressRule: string; optional: string; type: string; typeChoose: string; typeRule: string; email: string; emailHint: string; emailRule: string;
+    format: string; formatOnly: string; packsRule: string; channel: string; channels: Record<"ZONE_RETAIL" | "WHOLESALE_BULK" | "RIVER_DISTRIBUTOR", string>; labelText: string; labelTextHint: string; labelNotes: string; labelNotesHint: string; addressHint: string; name: string; phone: string; phoneHint: string; logo: string; logoChange: string; logoRemove: string; logoNote: string; logoError: string; unlock: string;
     send: string; sending: string; privacy: string; failed: string; tooMany: string; call: string; last: string; follow: string; spin: string; communeRule: string; nameRule: string; phoneRule: string;
   };
   done: {

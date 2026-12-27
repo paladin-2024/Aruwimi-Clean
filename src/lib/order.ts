@@ -1,6 +1,8 @@
 import { site } from "../content/site.ts";
 import type { Mode } from "../content/types.ts";
 export type Rules = { deliveryFrom: number; labelFrom: number };
+/** What the ERP offers on the form: its client types and its active products. */
+export type Shop = Rules & { clientTypes: string[]; products: { id: string; name: string; unitsPerBundle: number }[] };
 /** Same rule the ERP enforces when an order is recorded. */
 export function modeFor(packs: number, r: Rules = site): Mode { return packs >= r.labelFrom ? "label" : packs >= r.deliveryFrom ? "delivery" : "pickup"; }
 /** Slider position 0..1000 <-> packs: fine steps for small orders, coarse for large ones. */
@@ -22,7 +24,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   if (!r.ok) throw new ApiError(r.status);
   return r.json();
 }
-export const getRules = () => call<Rules>("/api/public/shop");
+export const getShop = () => call<Shop>("/api/public/shop");
 export const track = (token: string) => call<Placed>(`/api/public/orders/${encodeURIComponent(token)}`);
 export async function place(form: FormData): Promise<Placed> {
   try { return await call<Placed>("/api/public/orders", { method: "POST", body: form }); }
