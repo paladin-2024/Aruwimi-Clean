@@ -8,7 +8,7 @@ import { Bottle } from "./Bottle";
 import { Pool } from "./Pool";
 
 const STEPS = ["DRAFT", "CONFIRMED", "FULFILLED"] as const, EVERY = 10_000;
-export type Open = { token: string; name?: string; order?: Placed; logo?: HTMLImageElement | null };
+export type Open = { token: string; name?: string; order?: Placed; logo?: HTMLImageElement | null; text?: string };
 
 /** Confirmation and live status of one order, over the same water as the first screen. */
 export function Done({ c, open, onClose }: { c: Content; open: Open; onClose: () => void }) {
@@ -27,7 +27,7 @@ export function Done({ c, open, onClose }: { c: Content; open: Open; onClose: ()
     <dialog ref={box} className="done" aria-labelledby="done-t" onClose={onClose}>
       <Pool scene="merci" lettering={lettering.merci} className="pool" />
       <div className="done-card">
-        <div className="done-bottle"><Bottle logo={open.logo ?? null} spin={c.order.spin} /></div>
+        <div className="done-bottle"><Bottle logo={open.logo ?? null} text={open.text} spin={c.order.spin} /></div>
         <div className="done-text">
           <h2 id="done-t">{open.name ? d.hello.replace("{n}", open.name) : d.again}</h2>
           {state === "unknown" ? <p>{d.unknown}</p> : !o ? <p role="status">{d.loading}</p> : <>
