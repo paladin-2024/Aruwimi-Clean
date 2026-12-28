@@ -109,7 +109,7 @@ export const fr: Content = {
     title: "Une eau qui a une adresse",
     lead: "Beaucoup d’eaux vendues ici ne disent ni qui les produit, ni où. La nôtre a un nom, une ville et une rue.",
     items: [
-      { k: "WSC SARL", v: "L’entreprise qui exploite l’usine. NAB SARLU est son partenaire." },
+      { k: "WSC SARL", v: "L’entreprise qui exploite l’usine." },
       { k: "Kisangani", v: "La production, la mise en bouteille et le contrôle ont lieu ici. Les emplois aussi." },
       { k: "Ouverte", v: "Vous venez de voir chaque étape. Si une question reste, posez-la nous." },
     ],
