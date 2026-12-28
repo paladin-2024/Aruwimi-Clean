@@ -1,6 +1,6 @@
 // Facts used across the site.
 export const site = {
-  url: "https://usine.wscsarl.info",
+  url: "https://client-eau.wscsarl.info",
   // The ERP that receives the orders. `.env.development` points it at a local one.
   api: process.env.NEXT_PUBLIC_API_URL ?? "https://usine.wscsarl.info",
   // WSC SARL's published contacts.
