@@ -1,0 +1,18 @@
+name: aruwimi
+services:
+  site:
+    build: .
+    image: aruwimi-site:${TAG:-local}
+    restart: unless-stopped
+    # Loopback only: Apache on the host handles https and forwards here.
+    ports: ["127.0.0.1:8883:8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
