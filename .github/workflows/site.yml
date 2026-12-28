@@ -1,0 +1,56 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  # A deployment that has started always finishes
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Container builds, starts and answers
+        run: |
+          docker build -q -t site .
+          docker run -d --name site --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges -p 8883:8080 site
+          for i in $(seq 15); do curl -fs localhost:8883/healthz > /dev/null && break; sleep 1; done
+          curl -fs localhost:8883/ | grep -q 'id="commander"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8883/nope)" = 404
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: production, url: 'https://client-eau.wscsarl.info' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Send to the server
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$DEPLOY_KEY" > key
+          deploy/pack.sh | ssh -i key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=deploy/known_hosts \
+            root@2.25.16.64 "$(git rev-parse --short HEAD)"
+          rm -f key
+      - name: Live site answers, and so does the ERP it orders from
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors https://client-eau.wscsarl.info/ | grep -q 'id="commander"'
+          curl -fsS --retry 3 --retry-delay 3 -o /dev/null https://usine.wscsarl.info/api/public/shop
