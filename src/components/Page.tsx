@@ -1,5 +1,5 @@
 import lettering from "@/content/lettering.json";
-import { site } from "@/content/site";
+import { base, site } from "@/content/site";
 import type { Content } from "@/content/types";
 import { Counter } from "./Counter";
 import { Line } from "./Line";
@@ -21,7 +21,7 @@ export function Page({ c }: { c: Content }) {
       <main id="contenu">
         <section className="hero">
           <div className="hero-water" data-nav="water">
-            <picture><source media="(max-aspect-ratio: 1/1)" srcSet={`/media/hero-fr-tall.webp`} /><img className="still" src={`/media/hero-fr-wide.webp`} alt="" fetchPriority="high" /></picture>
+            <picture><source media="(max-aspect-ratio: 1/1)" srcSet={`${base}/media/hero-fr-tall.webp`} /><img className="still" src={`${base}/media/hero-fr-wide.webp`} alt="" fetchPriority="high" /></picture>
             <Pool scene="hero" lettering={l.hero} className="pool" />
             <h1 className="sr">{c.hero.h1}</h1>
           </div>

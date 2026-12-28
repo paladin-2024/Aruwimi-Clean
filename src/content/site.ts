@@ -1,6 +1,10 @@
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://usine.wscsarl.info";
+// The folder part of that address ("" at the root). Next adds it to its own files only, not to ours in public/.
+export const base = new URL(siteUrl).pathname.replace(/\/$/, "");
 // Facts used across the site.
 export const site = {
-  url: "https://usine.wscsarl.info",
+  // Where this site is published, folder included: https://example.com/aruwimi
+  url: siteUrl,
   // The ERP that receives the orders. `.env.development` points it at a local one.
   api: process.env.NEXT_PUBLIC_API_URL ?? "https://usine.wscsarl.info",
   // WSC SARL's published contacts.

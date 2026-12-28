@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/content/site";
 import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content/types";
 const NAVY = "#2c2e74", FADE = 24; // px the colour under the bar takes to dissolve, same as .nav-under
@@ -28,7 +29,7 @@ export function Nav({ c }: { c: Content }) {
     return () => { cancelAnimationFrame(raf); seen.disconnect(); removeEventListener("scroll", ask); removeEventListener("resize", ask); };
   }, []);
   const words = <>
-    <a className="brand" href="/"><img src="/media/logo.webp" width={44} height={30} alt="" /><span>Aruwimi-Clean</span></a>
+    <a className="brand" href={`${base}/`}><img src={`${base}/media/logo.webp`} width={44} height={30} alt="" /><span>Aruwimi-Clean</span></a>
     <nav aria-label={n.menu} data-open={open || undefined}>{links.map(([h, t]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}</nav>
     <a className="btn btn-nav" href="#commander">{n.order}</a>
     <button type="button" className="burger" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? n.close : n.menu}</button>

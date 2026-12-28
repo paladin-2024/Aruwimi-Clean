@@ -1,10 +1,11 @@
 "use client";
+import { base } from "@/content/site";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Content } from "@/content/types";
 import { Pool, type Lettering } from "./Pool";
 
 const FRAMES = 84;
-const src = (i: number, small: boolean) => `/media/line/${small ? "s" : "l"}/${String(i).padStart(3, "0")}.avif`;
+const src = (i: number, small: boolean) => `${base}/media/line/${small ? "s" : "l"}/${String(i).padStart(3, "0")}.avif`;
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 /** 0 when the tall section's top meets the top of the screen, 1 when its end does. */

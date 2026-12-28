@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/content/site";
 import { useCallback, useEffect, useRef } from "react";
 
 // Where the sleeve sits on public/media/order.webp (fractions of the image), from the 3D camera.
@@ -64,7 +65,7 @@ export function Bottle({ logo, text, spin }: Label & { spin: string }) {
   const turn = useCallback((by: number) => { s.current.goal += by * Math.PI; run(); }, [run]);
   useEffect(() => {
     const i = new Image(); const paint = () => { if (brand.current) { tex.current = unroll(brand.current, now.current); draw(); } };
-    i.onload = () => { brand.current = i; paint(); }; i.src = "/media/label.webp"; Promise.all(["850 40px Anybody", "700 40px Hanken"].map((f) => document.fonts.load(f))).then(paint, () => {});
+    i.onload = () => { brand.current = i; paint(); }; i.src = `${base}/media/label.webp`; Promise.all(["850 40px Anybody", "700 40px Hanken"].map((f) => document.fonts.load(f))).then(paint, () => {});
     // one full turn when it first comes into view, to show that it turns
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); turn(2); } }, { threshold: 0.6 }); io.observe(box.current!);
     const m = s.current; return () => { io.disconnect(); cancelAnimationFrame(m.raf); m.raf = 0; };
@@ -80,7 +81,7 @@ export function Bottle({ logo, text, spin }: Label & { spin: string }) {
   };
   return (
     <div className="bottle" ref={box}>
-      <div className="bottle-turn" onPointerDown={drag}><img src="/media/order.webp" width={720} height={1296} alt="" draggable={false} loading="lazy" /><canvas ref={cv} width={720} height={1296} aria-hidden="true" /></div>
+      <div className="bottle-turn" onPointerDown={drag}><img src={`${base}/media/order.webp`} width={720} height={1296} alt="" draggable={false} loading="lazy" /><canvas ref={cv} width={720} height={1296} aria-hidden="true" /></div>
       <button type="button" className="link" onClick={() => turn(1)}>{spin}</button>
     </div>
   );

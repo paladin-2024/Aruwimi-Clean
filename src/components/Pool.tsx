@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/content/site";
 import { useEffect, useRef } from "react";
 
 export type Block = { w: number; h: number; d: string[] };
@@ -45,7 +46,7 @@ export function Pool({ scene, lettering, className, onReady }: Props) {
       if (dead) return;
       try {
         w = new Water(c, { paintFloor: painter(scene, lettering, c), murk: scene === "water" ? 1 : 0, swell: 0.17, maxPixels: innerWidth < 800 ? 7e5 : 1.6e6,
-          bottle: scene === "hero" ? { beauty: "/media/top.webp", normal: "/media/topnormal.webp", pose: heroPose } : undefined });
+          bottle: scene === "hero" ? { beauty: `${base}/media/top.webp`, normal: `${base}/media/topnormal.webp`, pose: heroPose } : undefined });
         await w.loadBottle();
       } catch { return; } // the still image under the canvas stays
       if (dead) return;
