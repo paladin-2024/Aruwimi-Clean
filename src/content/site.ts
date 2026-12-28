@@ -4,7 +4,7 @@ export const site = {
   // The ERP that receives the orders. `.env.development` points it at a local one.
   api: process.env.NEXT_PUBLIC_API_URL ?? "https://usine.wscsarl.info",
   // WSC SARL's published contacts.
-  phone: "+243 997 116 387",
+  phone: "+243 808 817 122",
   email: "contact@wscsarl.info",
   parent: "https://wscsarl.info",
   bottlesPerHour: 3000,

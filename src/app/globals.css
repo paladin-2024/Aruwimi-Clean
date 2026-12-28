@@ -46,8 +46,8 @@ button, select, input { font: inherit; color: inherit; }
 .hero-water { position: relative; overflow: hidden; background: var(--sky); touch-action: pan-y; }
 .hero-water .still, .pool { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-water .still { object-fit: cover; }
-.pool { opacity: 0; transition: opacity 0.7s; }
-.pool[data-live] { opacity: 1; }
+.pool { opacity: 0; }
+.pool[data-live] { opacity: 1; transition: opacity 0.7s; }
 .hero-edge { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; padding: 24px var(--pad) 26px; }
 .hero-edge p { max-width: 52ch; font-size: 19px; line-height: 1.45; }
 .hero-cta { display: flex; align-items: center; gap: 12px 28px; flex-shrink: 0; }

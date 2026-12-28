@@ -109,7 +109,7 @@ export const fr: Content = {
     title: "Une eau qui a une adresse",
     lead: "Beaucoup d’eaux vendues ici ne disent ni qui les produit, ni où. La nôtre a un nom, une ville et une rue.",
     items: [
-      { k: "WSC SARL", v: "L’entreprise qui exploite l’usine." },
+      { k: "WSC SARL", v: "L’Entreprise de Développement." },
       { k: "Kisangani", v: "La production, la mise en bouteille et le contrôle ont lieu ici. Les emplois aussi." },
       { k: "Ouverte", v: "Vous venez de voir chaque étape. Si une question reste, posez-la nous." },
     ],
@@ -117,7 +117,7 @@ export const fr: Content = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Où est fabriquée ARUWIMI-CLEAN ?", a: "À Kisangani, en République démocratique du Congo, sur l’axe SIMISIMI, l’ancienne route de l’aéroport. L’usine est exploitée par WSC SARL." },
+      { q: "Où est fabriquée ARUWIMI-CLEAN ?", a: "À Kisangani, en République démocratique du Congo, sur l’axe SIMISIMI, l’ancienne route de l’aéroport." },
       { q: "Comment l’eau est-elle traitée ?", a: "Par osmose inverse en trois étages, puis par ozonation et ultraviolets. Elle est mise en bouteille aussitôt, en salle blanche." },
       { q: "Quel format vendez-vous ?", a: "Une bouteille de 0,5 L, vendue par paquets de 24." },
       { q: "Pourquoi 50 paquets pour être livré ?", a: "C’est la quantité à partir de laquelle un tricycle se déplace. En dessous, la commande se retire à l’usine." },
