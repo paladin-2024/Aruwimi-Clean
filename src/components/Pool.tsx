@@ -62,9 +62,12 @@ export function Pool({ scene, lettering, className, onReady }: Props) {
       c.addEventListener("pointermove", move); c.addEventListener("pointerdown", down);
       const rain = setInterval(() => { if (w.running) w.drop(0.08 + Math.random() * 0.84, 0.1 + Math.random() * 0.8, 0.022, 0.05); }, 2600); off.push(() => clearInterval(rain));
     };
+    const end = () => { dead = true; w?.stop(); off.forEach((f) => f()); };
+    // A phone short of memory can take the graphics context back: hide the canvas, or Chrome draws a broken-image icon in it
+    const lost = () => { end(); delete c.dataset.live; }; c.addEventListener("webglcontextlost", lost);
     if (scene === "hero") boot();
     else { const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); boot(); } }, { rootMargin: "900px" }); near.observe(c); off.push(() => near.disconnect()); }
-    return () => { dead = true; w?.stop(); off.forEach((f) => f()); };
+    return () => { end(); c.removeEventListener("webglcontextlost", lost); };
   }, [scene, lettering, onReady]);
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }
